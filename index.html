@@ -1,0 +1,315 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Result Calculator</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: linear-gradient(to right, #dbeafe, #f0f9ff);
+        text-align: center;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .container {
+        max-width: 950px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        margin-top: 0;
+      }
+
+      .info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .info input {
+        padding: 8px;
+        width: 200px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #2563eb;
+        color: white;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+      }
+
+      input {
+        width: 70px;
+        padding: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        padding: 10px 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .calculate {
+        background: #16a34a;
+        color: white;
+      }
+
+      .reset {
+        background: #dc2626;
+        color: white;
+      }
+
+      .pass {
+        color: green;
+        font-weight: bold;
+      }
+
+      .fail {
+        color: red;
+        font-weight: bold;
+      }
+
+      .resultbox {
+        margin-top: 15px;
+        font-size: 18px;
+      }
+
+      /* Mobile adjustments */
+
+      @media (max-width: 600px) {
+        .info input {
+          width: 100%;
+        }
+
+        button {
+          width: 100%;
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Student Result Calculator</h2>
+
+      <div class="info">
+        <input type="text" id="name" placeholder="Student Name" />
+        <input type="text" id="roll" placeholder="Roll Number" />
+      </div>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Subject</th>
+            <th>Internal</th>
+            <th>External</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+
+          <tr>
+            <td>Subject 1</td>
+            <td><input type="number" id="i1" /></td>
+            <td><input type="number" id="e1" /></td>
+            <td id="t1">0</td>
+            <td id="s1"></td>
+          </tr>
+
+          <tr>
+            <td>Subject 2</td>
+            <td><input type="number" id="i2" /></td>
+            <td><input type="number" id="e2" /></td>
+            <td id="t2">0</td>
+            <td id="s2"></td>
+          </tr>
+
+          <tr>
+            <td>Subject 3</td>
+            <td><input type="number" id="i3" /></td>
+            <td><input type="number" id="e3" /></td>
+            <td id="t3">0</td>
+            <td id="s3"></td>
+          </tr>
+
+          <tr>
+            <td>Subject 4</td>
+            <td><input type="number" id="i4" /></td>
+            <td><input type="number" id="e4" /></td>
+            <td id="t4">0</td>
+            <td id="s4"></td>
+          </tr>
+
+          <tr>
+            <td>Subject 5</td>
+            <td><input type="number" id="i5" /></td>
+            <td><input type="number" id="e5" /></td>
+            <td id="t5">0</td>
+            <td id="s5"></td>
+          </tr>
+
+          <tr>
+            <td>Subject 6</td>
+            <td><input type="number" id="i6" /></td>
+            <td><input type="number" id="e6" /></td>
+            <td id="t6">0</td>
+            <td id="s6"></td>
+          </tr>
+
+          <tr>
+            <td>Lab 1</td>
+            <td><input type="number" id="i7" /></td>
+            <td><input type="number" id="e7" /></td>
+            <td id="t7">0</td>
+            <td id="s7"></td>
+          </tr>
+
+          <tr>
+            <td>Lab 2</td>
+            <td><input type="number" id="i8" /></td>
+            <td><input type="number" id="e8" /></td>
+            <td id="t8">0</td>
+            <td id="s8"></td>
+          </tr>
+
+          <tr>
+            <td>Lab 3</td>
+            <td><input type="number" id="i9" /></td>
+            <td><input type="number" id="e9" /></td>
+            <td id="t9">0</td>
+            <td id="s9"></td>
+          </tr>
+        </table>
+      </div>
+
+      <button class="calculate" onclick="calculate()">Calculate Result</button>
+      <button class="reset" onclick="resetForm()">Reset</button>
+
+      <div class="resultbox">
+        <p id="student"></p>
+        <p id="total"></p>
+        <p id="percentage"></p>
+        <p id="grade"></p>
+        <h3 id="result"></h3>
+      </div>
+    </div>
+
+    <script>
+      function calculate() {
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+
+        let total = 0;
+        let fail = false;
+
+        for (let i = 1; i <= 9; i++) {
+          let internal = parseInt(document.getElementById("i" + i).value) || 0;
+          let external = parseInt(document.getElementById("e" + i).value) || 0;
+
+          let subjectTotal = internal + external;
+
+          document.getElementById("t" + i).innerHTML = subjectTotal;
+
+          let status = document.getElementById("s" + i);
+
+          let subjectFail = false;
+
+          if (internal < 15) {
+            if (external < 25) {
+              subjectFail = true;
+            }
+          } else {
+            if (external < 36) {
+              subjectFail = true;
+            }
+          }
+
+          if (subjectFail) {
+            status.innerHTML = "FAIL";
+            status.className = "fail";
+            fail = true;
+          } else {
+            status.innerHTML = "PASS";
+            status.className = "pass";
+          }
+
+          total += subjectTotal;
+        }
+
+        let percentage = (total / 900) * 100;
+
+        document.getElementById("student").innerHTML =
+          "Student : " + name + " | Roll No : " + roll;
+
+        document.getElementById("total").innerHTML = "Total Marks : " + total;
+
+        document.getElementById("percentage").innerHTML =
+          "Percentage : " + percentage.toFixed(2) + "%";
+
+        let grade;
+
+        if (percentage >= 90) grade = "S";
+        else if (percentage >= 80) grade = "A";
+        else if (percentage >= 70) grade = "B";
+        else if (percentage >= 60) grade = "C";
+        else if (percentage >= 36) grade = "D";
+        else grade = "F";
+
+        document.getElementById("grade").innerHTML = "Grade : " + grade;
+
+        if (fail) {
+          document.getElementById("result").innerHTML = "FINAL RESULT : FAIL";
+          document.getElementById("result").className = "fail";
+        } else {
+          document.getElementById("result").innerHTML = "FINAL RESULT : PASS";
+          document.getElementById("result").className = "pass";
+        }
+      }
+
+      function resetForm() {
+        document.querySelectorAll("input").forEach((i) => (i.value = ""));
+
+        for (let i = 1; i <= 9; i++) {
+          document.getElementById("s" + i).innerHTML = "";
+          document.getElementById("t" + i).innerHTML = "0";
+        }
+
+        document.getElementById("student").innerHTML = "";
+        document.getElementById("total").innerHTML = "";
+        document.getElementById("percentage").innerHTML = "";
+        document.getElementById("grade").innerHTML = "";
+        document.getElementById("result").innerHTML = "";
+      }
+    </script>
+  </body>
+</html>
